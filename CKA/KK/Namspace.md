@@ -258,3 +258,39 @@ kubectl create -f compute-quota.yaml
 > The quota applies to the namespace specified under `metadata.namespace`.
 <img width="1419" height="705" alt="09-resource-quota" src="https://github.com/user-attachments/assets/e0b943a4-7bc1-4342-9368-86dd90812f9f" />
 
+---
+
+## Command Summary
+
+```bash
+# List Pods in the current namespace
+kubectl get pods
+
+# List Pods in a specific namespace
+kubectl get pods --namespace=kube-system
+kubectl get pods --namespace=dev
+kubectl get pods --namespace=prod
+
+# List Pods in all namespaces
+kubectl get pods --all-namespaces
+
+# Create a Pod from a manifest
+kubectl create -f pod-definition.yml
+
+# Create a Pod in dev
+kubectl create -f pod-definition.yml --namespace=dev
+
+# Create a namespace from a manifest
+kubectl create -f namespace-dev.yml
+
+# Create a namespace directly
+kubectl create namespace dev
+
+# Set the current context namespace
+kubectl config set-context $(kubectl config current-context) --namespace=dev
+kubectl config set-context $(kubectl config current-context) --namespace=prod
+
+# Create a ResourceQuota
+kubectl create -f compute-quota.yaml
+```
+
